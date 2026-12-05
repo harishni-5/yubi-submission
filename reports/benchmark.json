@@ -1,0 +1,269 @@
+{
+  "n_test_trades": 943,
+  "fit_end_day": 200,
+  "n_days": 500,
+  "n_bonds": 94,
+  "n_trades_total": 1622,
+  "next_trade": {
+    "TrueMark (robust Kalman + ACI)": {
+      "mae_bps": 11.186432238782427,
+      "rmse_bps": 38.237768479145,
+      "median_ae_bps": 3.7174495745878176,
+      "coverage_90": 0.8939554612937434,
+      "width_90_bps": 36.914063485479694,
+      "winkler_90_bps": 96.2860614868823,
+      "kupiec_90": {
+        "lr": 0.3761673399499159,
+        "p_value": 0.5396615824093581
+      }
+    },
+    "Kalman, Gaussian intervals (no conformal)": {
+      "mae_bps": 11.186432238782427,
+      "rmse_bps": 38.237768479145,
+      "median_ae_bps": 3.7174495745878176,
+      "coverage_90": 0.88016967126193,
+      "width_90_bps": 34.13414425828871,
+      "winkler_90_bps": 96.76077865251351,
+      "kupiec_90": {
+        "lr": 3.8999883034025515,
+        "p_value": 0.04828644385109959
+      }
+    },
+    "Last-trade carry (stale mark)": {
+      "mae_bps": 15.779492830636501,
+      "rmse_bps": 52.65151245727354,
+      "median_ae_bps": 5.253368040443036
+    },
+    "Matrix pricing (SEBI-waterfall style)": {
+      "mae_bps": 18.312957667557633,
+      "rmse_bps": 67.73710924160005,
+      "median_ae_bps": 5.475861310978473
+    },
+    "Gradient-boosted quantile regression": {
+      "mae_bps": 18.62302845051227,
+      "rmse_bps": 57.70123821320253,
+      "median_ae_bps": 6.680892871412603,
+      "coverage_90": 0.7624602332979852,
+      "width_90_bps": 84.69744439707746,
+      "winkler_90_bps": 230.74617356906012,
+      "kupiec_90": {
+        "lr": 149.10959776450864,
+        "p_value": 0.0
+      }
+    }
+  },
+  "calibration": [
+    {
+      "level": 0.5,
+      "conformal_coverage": 0.5047720042417816,
+      "gaussian_coverage": 0.5238600212089077,
+      "kupiec": {
+        "lr": 0.08589738041791861,
+        "p_value": 0.769459055411363
+      }
+    },
+    {
+      "level": 0.8,
+      "conformal_coverage": 0.799575821845175,
+      "gaussian_coverage": 0.7963944856839873,
+      "kupiec": {
+        "lr": 0.0010598837600355182,
+        "p_value": 0.9740287729601091
+      }
+    },
+    {
+      "level": 0.9,
+      "conformal_coverage": 0.8939554612937434,
+      "gaussian_coverage": 0.88016967126193,
+      "kupiec": {
+        "lr": 0.3761673399499159,
+        "p_value": 0.5396615824093581
+      }
+    },
+    {
+      "level": 0.95,
+      "conformal_coverage": 0.9448568398727466,
+      "gaussian_coverage": 0.9300106044538706,
+      "kupiec": {
+        "lr": 0.5089144869799611,
+        "p_value": 0.47560914428653145
+      }
+    },
+    {
+      "level": 0.99,
+      "conformal_coverage": 0.985153764581124,
+      "gaussian_coverage": 0.9618239660657476,
+      "kupiec": {
+        "lr": 1.9469221221105215,
+        "p_value": 0.16291890782069196
+      }
+    }
+  ],
+  "pit": {
+    "gaussian": [
+      93,
+      93,
+      87,
+      105,
+      95,
+      98,
+      99,
+      82,
+      92,
+      99
+    ],
+    "conformal": [
+      100,
+      82,
+      97,
+      89,
+      101,
+      82,
+      108,
+      92,
+      93,
+      93
+    ]
+  },
+  "staleness": [
+    {
+      "bucket": "0-5d",
+      "n": 271,
+      "truemark_mae_bps": 5.70722079181274,
+      "last_trade_mae_bps": 9.314636476662159,
+      "matrix_mae_bps": 9.731776746572233,
+      "truemark_coverage_90": 0.8782287822878229,
+      "truemark_width_90_bps": 22.977818483876813
+    },
+    {
+      "bucket": "6-20d",
+      "n": 333,
+      "truemark_mae_bps": 10.465023340093826,
+      "last_trade_mae_bps": 11.506788947571522,
+      "matrix_mae_bps": 13.047522376931008,
+      "truemark_coverage_90": 0.8828828828828829,
+      "truemark_width_90_bps": 30.760425688949642
+    },
+    {
+      "bucket": "21-60d",
+      "n": 232,
+      "truemark_mae_bps": 13.324564017842123,
+      "last_trade_mae_bps": 18.020698709667126,
+      "matrix_mae_bps": 22.91935581251481,
+      "truemark_coverage_90": 0.9181034482758621,
+      "truemark_width_90_bps": 44.573768164552
+    },
+    {
+      "bucket": ">60d",
+      "n": 99,
+      "truemark_mae_bps": 22.238885235583595,
+      "last_trade_mae_bps": 42.233483995693526,
+      "matrix_mae_bps": 48.56135923037657,
+      "truemark_coverage_90": 0.9191919191919192,
+      "truemark_width_90_bps": 69.08989982002097
+    },
+    {
+      "bucket": "never traded before",
+      "n": 8,
+      "truemark_mae_bps": 28.04343798464808,
+      "last_trade_mae_bps": 20.26468979462845,
+      "matrix_mae_bps": 20.26468979462845,
+      "truemark_coverage_90": 0.875,
+      "truemark_width_90_bps": 144.84212586229603
+    }
+  ],
+  "latent_truth": {
+    "truemark_mae_bps": 13.565047014555066,
+    "stale_mark_mae_bps": 20.65040301463936,
+    "coverage": [
+      {
+        "level": 0.5,
+        "coverage": 0.5602836879432624
+      },
+      {
+        "level": 0.8,
+        "coverage": 0.8560283687943262
+      },
+      {
+        "level": 0.9,
+        "coverage": 0.9292198581560284
+      },
+      {
+        "level": 0.95,
+        "coverage": 0.9609929078014184
+      },
+      {
+        "level": 0.99,
+        "coverage": 0.9899290780141844
+      }
+    ],
+    "never_traded_truemark_mae_bps": 27.575689814393836,
+    "never_traded_stale_mae_bps": 39.785744674923514,
+    "never_traded_coverage_90": 0.9822878228782288,
+    "never_traded_bond_days": 2710
+  },
+  "manipulation": {
+    "n_injected_prints": 20,
+    "truemark_median_move_bps": 2.8570187433256446,
+    "truemark_p95_move_bps": 29.789815923987312,
+    "last_trade_median_move_bps": 91.39238399836474,
+    "last_trade_p95_move_bps": 429.8660047626572,
+    "flag_recall": 0.90625,
+    "flag_precision": 0.7435897435897436
+  },
+  "early_warning": {
+    "distressed": [
+      {
+        "issuer": "Nalanda Developers",
+        "first_alert_day": 399,
+        "agency_cut_day": 480,
+        "lead_days": 81
+      },
+      {
+        "issuer": "Magadh Telecom",
+        "first_alert_day": 276,
+        "agency_cut_day": 345,
+        "lead_days": 69
+      },
+      {
+        "issuer": "Narmada Fincorp",
+        "first_alert_day": 310,
+        "agency_cut_day": 359,
+        "lead_days": 49
+      }
+    ],
+    "median_lead_business_days": 69.0,
+    "detected": 3,
+    "n_distressed": 3,
+    "false_alarm_issuers": [
+      "Coromandel Polymers",
+      "Sarayu Telecom",
+      "Kutch Capital",
+      "Kanha Microfinance"
+    ],
+    "n_healthy_issuers": 45
+  },
+  "ablation_no_robust": {
+    "latent_mae_bps": 14.151090295440014,
+    "latent_mae_bps_robust": 13.565047014555066
+  },
+  "timings": {
+    "bond_math_s": 0.5995281249925029,
+    "calibration_s": 1.0480847920116503,
+    "filter_s": 0.2263456250075251,
+    "n_trades": 1622,
+    "us_per_trade_update": 139.5472410650586,
+    "benchmark_s": 2.6621798330161255
+  },
+  "params": {
+    "theta_q": 2.0,
+    "theta_r": 0.5,
+    "prior": {
+      "a": 3.9536922385762527,
+      "b_notch": 0.2747382619167236,
+      "b_term": 0.14101152299137115,
+      "n_used": 659,
+      "source": "huber-regression"
+    }
+  }
+}

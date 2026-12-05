@@ -1,0 +1,21 @@
+Data: 94 bonds, 1622 prints, 500 business days; hyper-params fit on first 200 days, 943 out-of-sample prints.
+
+Method                                         MAE bps     RMSE   Cov90  Width90  Kupiec p
+TrueMark (robust Kalman + ACI)                   11.19    38.24   0.894     36.9     0.540
+Kalman, Gaussian intervals (no conformal)        11.19    38.24   0.880     34.1     0.048
+Last-trade carry (stale mark)                    15.78    52.65     -        -         -  
+Matrix pricing (SEBI-waterfall style)            18.31    67.74     -        -         -  
+Gradient-boosted quantile regression             18.62    57.70   0.762     84.7     0.000
+
+Calibration (conformal vs Gaussian coverage):
+  nominal 0.50: conformal 0.505  gaussian 0.524  Kupiec p=0.769
+  nominal 0.80: conformal 0.800  gaussian 0.796  Kupiec p=0.974
+  nominal 0.90: conformal 0.894  gaussian 0.880  Kupiec p=0.540
+  nominal 0.95: conformal 0.945  gaussian 0.930  Kupiec p=0.476
+  nominal 0.99: conformal 0.985  gaussian 0.962  Kupiec p=0.163
+
+Latent fair value (all bonds x all test days): TrueMark MAE 13.57 bps vs stale-mark 20.65 bps
+  never-traded bonds: TrueMark 27.58 vs stale 39.79 bps; 90% coverage 0.982
+Manipulation: median mark move from an off-market print 2.9 bps (stale mark 91.4); flag recall 0.91, precision 0.74
+Early warning: 3/3 distressed issuers flagged, median lead 69.0 business days before agency cut; healthy issuers alerted: 4/45
+Timing: bond math 0.60s, calibration 1.05s, filter 0.23s (140 us/print), benchmark 2.66s
