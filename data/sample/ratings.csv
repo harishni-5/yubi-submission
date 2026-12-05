@@ -1,0 +1,89 @@
+date,issuer,rating,agency
+2024-01-01,Ajanta Developers,BBB,AGENCY
+2024-01-01,Aravalli Ports,AA+,AGENCY
+2024-01-01,Avadh Microfinance,AA,AGENCY
+2024-01-01,Brahmaputra Realty,AAA,AGENCY
+2024-01-01,Chilika Estates,AA+,AGENCY
+2024-01-01,Chola Developers,AAA,AGENCY
+2024-01-01,Coromandel Polymers,BBB,AGENCY
+2024-01-01,Coromandel Polymers 2,BB+,AGENCY
+2024-01-01,Deccan Telecom,A+,AGENCY
+2024-01-01,Dhauli Housing Finance,AAA,AGENCY
+2024-01-01,Godavari Renewables,AA,AGENCY
+2024-01-01,Hampi Steel,AA,AGENCY
+2024-01-01,Indus Roadways,AA-,AGENCY
+2024-01-01,Kalinga Cements,AA+,AGENCY
+2024-01-01,Kanha Microfinance,AA-,AGENCY
+2024-01-01,Kaveri Developers,AA+,AGENCY
+2024-01-01,Konark Renewables,BBB,AGENCY
+2024-01-01,Konkan Auto Components,AA,AGENCY
+2024-01-01,Kutch Capital,BBB,AGENCY
+2024-01-01,Lonar Ports,A,AGENCY
+2024-01-01,Magadh Telecom,AA,AGENCY
+2024-01-01,Malabar Home Loans,A+,AGENCY
+2024-01-01,Meridian Developers,A+,AGENCY
+2024-01-01,Meridian Fincorp,AA-,AGENCY
+2024-01-01,Mewar Energy,A-,AGENCY
+2024-01-01,Mewar Renewables,A+,AGENCY
+2024-01-01,Nalanda Developers,BBB+,AGENCY
+2024-01-01,Nalanda Housing Finance,A-,AGENCY
+2024-01-01,Narmada Fincorp,A-,AGENCY
+2024-01-01,Nilgiri Cements,A,AGENCY
+2024-01-01,Palghat Home Loans,BBB,AGENCY
+2024-01-01,Palghat Home Loans 2,A,AGENCY
+2024-01-01,Pench Fincorp,AA,AGENCY
+2024-01-01,Pench Telecom,AA+,AGENCY
+2024-01-01,Periyar Steel,BBB,AGENCY
+2024-01-01,Saffron Power,A+,AGENCY
+2024-01-01,Sahyadri Fincorp,A+,AGENCY
+2024-01-01,Sahyadri Housing Finance,A+,AGENCY
+2024-01-01,Sarayu Telecom,A-,AGENCY
+2024-01-01,Satpura Infra Projects,AA,AGENCY
+2024-01-01,Satpura Ports,A-,AGENCY
+2024-01-01,Shivalik Home Loans,AA,AGENCY
+2024-01-01,Sundarban Infra Projects,AA+,AGENCY
+2024-01-01,Tadoba Roadways,AA,AGENCY
+2024-01-01,Tapti Roadways,BB+,AGENCY
+2024-01-01,Thar Cements,AA+,AGENCY
+2024-01-01,Vasundhara Polymers,A-,AGENCY
+2024-01-01,Vindhya Roadways,A-,AGENCY
+2024-07-01,Vindhya Roadways,BBB+,AGENCY
+2024-07-23,Meridian Fincorp,AA,AGENCY
+2024-07-25,Kanha Microfinance,AA,AGENCY
+2024-08-02,Mewar Renewables,A,AGENCY
+2024-08-13,Kutch Capital,BBB+,AGENCY
+2024-09-16,Lonar Ports,A-,AGENCY
+2024-10-10,Shivalik Home Loans,AA+,AGENCY
+2024-10-15,Ajanta Developers,BBB-,AGENCY
+2024-10-18,Magadh Telecom,AA+,AGENCY
+2024-11-04,Satpura Ports,A,AGENCY
+2024-11-04,Tadoba Roadways,AA-,AGENCY
+2024-11-07,Nilgiri Cements,A+,AGENCY
+2024-11-26,Palghat Home Loans 2,A+,AGENCY
+2024-11-29,Sundarban Infra Projects,AAA,AGENCY
+2024-11-29,Thar Cements,AAA,AGENCY
+2024-12-13,Narmada Fincorp,BBB+,AGENCY
+2024-12-24,Meridian Developers,AA-,AGENCY
+2025-02-12,Konkan Auto Components,AA+,AGENCY
+2025-02-17,Vindhya Roadways,A-,AGENCY
+2025-03-25,Kaveri Developers,AAA,AGENCY
+2025-04-15,Aravalli Ports,AA,AGENCY
+2025-04-16,Magadh Telecom,AA,AGENCY
+2025-04-24,Kanha Microfinance,AA-,AGENCY
+2025-04-28,Magadh Telecom,A-,AGENCY
+2025-04-30,Godavari Renewables,AA+,AGENCY
+2025-05-06,Nalanda Developers,BBB,AGENCY
+2025-05-16,Narmada Fincorp,B,AGENCY
+2025-05-19,Meridian Fincorp,AA-,AGENCY
+2025-06-02,Mewar Renewables,A+,AGENCY
+2025-06-17,Periyar Steel,BBB+,AGENCY
+2025-07-11,Avadh Microfinance,AA-,AGENCY
+2025-07-11,Chilika Estates,AAA,AGENCY
+2025-07-15,Kutch Capital,BBB,AGENCY
+2025-07-24,Nilgiri Cements,A,AGENCY
+2025-08-18,Pench Fincorp,AA-,AGENCY
+2025-09-10,Malabar Home Loans,AA-,AGENCY
+2025-10-22,Kaveri Developers,AA+,AGENCY
+2025-10-23,Sahyadri Fincorp,A,AGENCY
+2025-11-03,Konark Renewables,BBB+,AGENCY
+2025-11-03,Nalanda Developers,B,AGENCY
