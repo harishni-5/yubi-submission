@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools==75.6.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "truemark"
+version = "1.0.0"
+description = "Illiquid bond valuation with calibrated uncertainty (Yubi Engineering Campus Challenge, Problem 2)"
+requires-python = ">=3.11,<3.13"
+dependencies = [
+  "numpy==1.26.4",
+  "scipy==1.13.1",
+  "scikit-learn==1.5.1",
+  "fastapi==0.115.6",
+  "uvicorn==0.32.1",
+  "pydantic==2.10.4",
+  "httpx==0.28.1",
+]
+
+[project.optional-dependencies]
+dev = ["pytest==8.3.4", "hypothesis==6.122.3"]
+
+[project.scripts]
+truemark = "truemark.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+truemark = ["web/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+filterwarnings = ["ignore::DeprecationWarning"]
