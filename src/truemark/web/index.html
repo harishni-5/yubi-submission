@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TrueMark</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23163a5f'/><path d='M6 22 L13 14 L18 18 L26 8' stroke='%2333d1a0' stroke-width='3' fill='none' stroke-linecap='round'/></svg>">
+<link rel="stylesheet" href="/static/styles.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+</head>
+<body>
+<aside id="sidebar">
+  <div class="brand"><span class="logo">◆</span> TrueMark<small>honest marks for bonds that don't trade</small></div>
+  <nav>
+    <a data-page="overview" class="active">Market Overview</a>
+    <a data-page="bond">Bond Lab</a>
+    <a data-page="warning">Early Warning</a>
+    <a data-page="investor">Investor Desk</a>
+    <a data-page="fund">Fund &amp; NAV Lab</a>
+    <a data-page="calibration">Calibration Lab</a>
+    <a data-page="ai">AI Studio</a>
+    <a data-page="data">Data &amp; Scenarios</a>
+  </nav>
+  <div class="side-foot">
+    <div id="llm-badge" class="badge">AI: …</div>
+    <div id="data-badge" class="muted small"></div>
+  </div>
+</aside>
+<main>
+  <header id="topbar">
+    <button id="menu-btn" aria-label="menu">☰</button>
+    <div class="asof">
+      <label>As-of date <strong id="asof-label">…</strong></label>
+      <input type="range" id="asof" min="0" max="0" value="0">
+    </div>
+    <div class="top-actions">
+      <span id="stress-hint" class="pill warn hidden"></span>
+      <a class="btn ghost" href="/docs" target="_blank">API docs</a>
+    </div>
+  </header>
+  <section id="page"></section>
+</main>
+<div id="toast" class="hidden"></div>
+<script src="/static/app.js"></script>
+</body>
+</html>
