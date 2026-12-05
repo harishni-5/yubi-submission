@@ -2,7 +2,7 @@
 **Candidate Name:** Harishni Arulvasagam
 **Institution & Roll Identifier:** Vellore Institute of Technology (VIT) | 23BDS1070
 **GitHub Repository Link:** https://github.com/harishni-5/yubi-submission
-**Target Commit Hash:** f01eac217808d36597ea9738b8116eeb19733115 (code commit; the following docs-only commit that records this hash is the submitted HEAD)
+**Target Commit Hash:** f01eac217808d36597ea9738b8116eeb19733115 (code commit; later commits only touch SUBMISSION.md)
 
 ### 1. Problem Definition
 Most bonds rarely trade, yet funds and investors need daily prices. Industry practice (carry the last print, or a rating×tenor matrix) gives false precision, lags credit events (IL&FS was AAA weeks before default), is moved by single off-market prints, and lets managers mark one asset points apart. Goal: a point estimate **plus a confidence statement that is provably honest out-of-sample**.
@@ -12,7 +12,7 @@ Most bonds rarely trade, yet funds and investors need daily prices. Industry pra
 2. Every day each bond receives a median price, YTM, z-spread, 50–99% bands and an A–E grade; uncertainty widens with staleness; high uncertainty triggers abstention.
 3. Users drill into evidence ("which prints moved this mark"), shadow ratings, quote fairness, exit timing, stress, NAV dilution, or ask the AI assistant.
 
-**Trade-offs:** a structural state-space model over a black box (explainable, causal, covers never-traded bonds; GBM is benchmarked); conformal calibration over trusting Gaussian variances; a simulator with known truth as the main test bed, because real data never reveals a non-traded bond's true value. CSV ingestion runs the same pipeline on real data.
+**Trade-offs:** a structural state-space model over a black box (explainable, causal, covers never-traded bonds; GBM is benchmarked); conformal calibration over trusting Gaussian variances; a simulator with known truth as the main test bed, because real data never reveals a non-traded bond's true value.
 
 ### 3. User Interface Design
 FastAPI + plain-JS dashboard: Market Overview (time-travel), Bond Lab fan chart, Early Warning, Investor Desk, Fund & NAV Lab, Calibration Lab, AI Studio, Data & Scenarios; OpenAPI at `/docs`.
@@ -40,8 +40,7 @@ Coverage at 50/80/90/95/99%: 50.5/80.0/89.4/94.5/98.5. True-value MAE 13.6 vs 20
 Dense covariance is O(n²) per print: 643 µs at 192 issuers (state 588); at 10× (~5,000 states) P is 200 MB and updates are ms-bound. Remediation: block-diagonal sector filters with a low-rank market factor, sparse information-form updates, sector sharding behind a queue, and rolling-window attribution ledgers. Conformal guarantees are marginal, not per-bond. Under a 0.3× liquidity drought, early warning caught 1/3, which is the real limit of market-implied signals.
 
 ### 8. AI Assistance Audit Log
-Tools: Claude (Anthropic) via Claude Code for code and docs, verified by tests. Flaws caught:
+Development: Claude (Anthropic) via Claude Code for code and docs, verified by tests. Runtime (optional, never prices): Groq gpt-oss-120b, Gemini Flash-Lite. Flaws caught:
 - **Street yield convention:** generated code used `f·t_ACT/365` as the discount exponent, so a par bond priced 99.967. Caught by `test_par_bond_prices_at_par_street_convention`; fixed with ICMA fractional periods (`w, w+1, …`).
 - **Non-determinism:** sample portfolio sizes used Python `hash()`, which is salted per process; replaced with a deterministic digest and set `PYTHONHASHSEED=0`.
 - **News model:** headlines treated as level measurements moved marks ~1 bp on a 2-notch downgrade; re-modelled as a Kalman intervention.
-- **Overclaim:** stale books were *not* smoother in our data, so we report tracking error vs truth instead of "volatility laundering".
